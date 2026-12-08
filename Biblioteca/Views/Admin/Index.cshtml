@@ -11,6 +11,12 @@
     <button type="submit" class="btn btn-primary btn-sm">Importă evaluări</button>
 </form>
 
-<form asp-action="Retrain" method="post">
+<form asp-action="Retrain" method="post" class="d-flex align-items-center gap-2">
+    <label for="trainFraction" class="mb-0">Procent din evaluări folosit la antrenare:</label>
+    <select name="trainFraction" id="trainFraction" class="form-select form-select-sm" style="width:auto">
+        <option value="1.0">100% (C1)</option>
+        <option value="0.5">50% (C2)</option>
+        <option value="0.25">25% (C3)</option>
+    </select>
     <button type="submit" class="btn btn-warning btn-sm">Reantrenează modelul de recomandare</button>
 </form>

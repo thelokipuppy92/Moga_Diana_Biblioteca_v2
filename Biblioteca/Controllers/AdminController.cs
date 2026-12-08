@@ -42,10 +42,10 @@ public class AdminController(LibraryContext db, RecommenderTrainer trainer) : Co
     }
 
     [HttpPost, ValidateAntiForgeryToken]
-    public async Task<IActionResult> Retrain()
+    public async Task<IActionResult> Retrain(double trainFraction = 1.0)
     {
-        var (rmse, count) = await trainer.TrainAsync();
-        TempData["Msg"] = $"Model reantrenat pe {count} evaluări. RMSE = {rmse:0.00}";
+        var (rmse, count) = await trainer.TrainAsync(trainFraction);
+        TempData["Msg"] = $"Model reantrenat pe {count} evaluări ({trainFraction:P0} din setul de antrenare). RMSE = {rmse:0.00}";
         return RedirectToAction(nameof(Index));
     }
 }
