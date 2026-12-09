@@ -13,7 +13,7 @@ public record BookDetails(int Id, string Title, string? Author, string? Genre, i
 [McpServerToolType]
 public class LibraryTools
 {
-    [McpServerTool(Name = "f1", ReadOnly = true, Destructive = false, OpenWorld = false)]
+    [McpServerTool(Name = "search_books", ReadOnly = true, Destructive = false, OpenWorld = false)]
     [Description("Cauta carti in catalogul Bibliotecii dupa un cuvant din titlu sau din numele autorului. " +
                  "Intoarce cel mult 10 carti, cu ID, titlu, autor, gen, an si pret.")]
     public static async Task<List<BookInfo>> SearchBooks(
