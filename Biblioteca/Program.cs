@@ -44,11 +44,23 @@ builder.Services.AddMcpServer()
     .WithHttpTransport()
     .WithToolsFromAssembly();
 
+builder.Services.AddSingleton<IEmbeddingGenerator<string, Embedding<float>>>(
+    new OllamaApiClient(new Uri("http://localhost:11434"), "embeddinggemma"));
+builder.Services.AddSingleton<DocumentIndex>();
+
 var app = builder.Build();
 
 app.MapLibraryApi();
 app.MapGrpcService<RecommenderGrpcService>();
 app.MapMcp("/mcp");
+
+// Construim indexul RAG o singură dată, la pornire (câteva secunde).
+using (var ragScope = app.Services.CreateScope())
+{
+    var db = ragScope.ServiceProvider.GetRequiredService<LibraryContext>();
+    var index = app.Services.GetRequiredService<DocumentIndex>();
+    await index.BuildAsync(db, Path.Combine(app.Environment.ContentRootPath, "Docs", "regulament.md"));
+}
 
 app.MapPost("/api/v2/books/{id:int}/pitch", async (int id, LibraryContext db, IChatClient ai) =>
 {
