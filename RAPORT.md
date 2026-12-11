@@ -21,4 +21,6 @@ Rezultatele afișate de aplicație (pagina Admin, după apăsarea „Reantreneaz
 
 ## 4\. Folosirea AI
 
-* 
+* Instrumente folosite: Claude.
+* La ce pași: am folosit Claude ca să mă ajute exact unde să implementez si la ce metodă se adaugă parametrul `trainFraction`, în `RecommenderTrainer` și `AdminController`. Si să înțeleg ce face efectiv antrenarea împărțirea train/test.
+
